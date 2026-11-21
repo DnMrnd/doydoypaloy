@@ -1,0 +1,10 @@
+{% extends 'office/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>{% if user.records_admin %}Administrator dashboard{% else %}Records Office dashboard{% endif %}</h1>
+{% include 'office/statistics.html' %}
+<section class="panel">
+  <h2>Recently updated requests</h2>
+  {% include 'office/table.html' with items=recent %}
+</section>
+{% endblock %}

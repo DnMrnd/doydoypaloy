@@ -1,0 +1,24 @@
+name: student_records
+description: University Records Office application
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  file_picker: ^10.3.0
+  flutter_secure_storage: ^10.0.0
+  http: ^1.5.0
+  open_filex: ^4.7.0
+  path_provider: ^2.1.5
+  provider: ^6.1.5
+  uuid: ^4.5.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  integration_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true

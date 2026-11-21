@@ -1,0 +1,8 @@
+<form method="get" class="panel office-filters">
+  <div><label for="filter-q" class="form-label">Search</label><input id="filter-q" class="form-control" name="q" value="{{ filters.q }}" placeholder="Request number or document"></div>
+  <div><label for="filter-status" class="form-label">Status</label><select id="filter-status" class="form-select" name="status"><option value="">All statuses</option>{% for value,label in status_choices %}<option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <div><label for="filter-document" class="form-label">Document</label><select id="filter-document" class="form-select" name="document"><option value="">All documents</option>{% for document in documents %}<option value="{{ document.pk }}" {% if filters.document == document.pk|stringformat:'s' %}selected{% endif %}>{{ document }}</option>{% endfor %}</select></div>
+  <div><label for="filter-start" class="form-label">Submitted from</label><input id="filter-start" type="date" class="form-control" name="start" value="{{ filters.start }}"></div>
+  <div><label for="filter-end" class="form-label">Submitted through</label><input id="filter-end" type="date" class="form-control" name="end" value="{{ filters.end }}"></div>
+  <button class="btn btn-primary">Apply filters</button>
+</form>

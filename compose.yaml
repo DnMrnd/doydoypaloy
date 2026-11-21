@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Configure POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?Configure POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env.deploy
+    environment:
+      POSTGRES_HOST: db
+      PRIVATE_UPLOAD_ROOT: /app/private_uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - private_uploads:/app/private_uploads
+      - collected_static:/app/staticfiles
+    restart: unless-stopped
+
+  proxy:
+    image: caddy:2
+    environment:
+      RECORDS_DOMAIN: ${RECORDS_DOMAIN:?Configure RECORDS_DOMAIN}
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deployment/Caddyfile:/etc/caddy/Caddyfile:ro
+      - collected_static:/srv/static:ro
+      - tls_data:/data
+      - tls_config:/config
+    restart: unless-stopped
+
+volumes:
+  database:
+  private_uploads:
+  collected_static:
+  tls_data:
+  tls_config:

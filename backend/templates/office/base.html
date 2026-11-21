@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>{% block title %}Records Office{% endblock %} · University Records</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'office/office.css' %}">
+  <script defer src="{% static 'office/office.js' %}"></script>
+</head>
+<body>
+{% if user.is_authenticated and user.records_staff %}
+<div class="office-layout">
+  <aside class="office-sidebar">
+    <a class="office-brand" href="{% url 'dashboard' %}">
+      <span class="brand-icon" aria-hidden="true">UR</span>
+      <span>University Records<small>Records Office</small></span>
+    </a>
+    <nav aria-label="Office navigation">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'office-requests' %}">All requests</a>
+      <a href="{% url 'office-requests' %}?status=submitted">Submitted</a>
+      <a href="{% url 'office-requests' %}?status=under_verification">Verification</a>
+      <a href="{% url 'office-requests' %}?status=for_processing">Processing</a>
+      <a href="{% url 'office-requests' %}?status=ready_for_release">Ready for release</a>
+      <a href="{% url 'office-reports' %}">Reports</a>
+      {% if user.records_admin %}
+      <hr>
+      <a href="{% url 'admin:accounts_user_changelist' %}">Accounts</a>
+      <a href="{% url 'admin:accounts_studentprofile_changelist' %}">Students</a>
+      <a href="{% url 'admin:accounts_user_changelist' %}?role__exact=records">Personnel</a>
+      <a href="{% url 'admin:documents_documenttype_changelist' %}">Document catalog</a>
+      <a href="{% url 'admin:documents_documentrequirement_changelist' %}">Requirements</a>
+      <a href="{% url 'admin:documents_releasemethod_changelist' %}">Release methods</a>
+      <a href="{% url 'admin:records_notification_changelist' %}">Notifications</a>
+      <a href="{% url 'admin:accounts_auditlog_changelist' %}">Audit log</a>
+      {% endif %}
+    </nav>
+  </aside>
+  <div class="office-workspace">
+    <header class="office-topbar">
+      <button type="button" class="btn btn-outline-secondary d-md-none" data-nav aria-expanded="false">Menu</button>
+      <span class="ms-auto"><a href="{% url 'office-account' %}">{{ user.get_full_name|default:user.username }}</a></span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">Sign out</button></form>
+    </header>
+{% endif %}
+<main id="main-content" class="office-main {% if not user.records_staff %}office-main-login{% endif %}">
+  {% for message in messages %}<div role="status" class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+{% if user.is_authenticated and user.records_staff %}</div></div>{% endif %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+{$RECORDS_DOMAIN} {
+    encode zstd gzip
+
+    request_body {
+        max_size 27MB
+    }
+
+    handle_path /static/* {
+        root * /srv/static
+        file_server
+    }
+
+    handle {
+        reverse_proxy backend:8000
+    }
+}

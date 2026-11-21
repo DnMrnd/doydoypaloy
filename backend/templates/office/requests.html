@@ -1,0 +1,7 @@
+{% extends 'office/base.html' %}
+{% block title %}Requests{% endblock %}
+{% block content %}
+<h1>Document requests</h1>
+{% include 'office/filters.html' %}
+<div class="panel">{% include 'office/table.html' with items=page %}{% include 'office/pagination.html' %}</div>
+{% endblock %}

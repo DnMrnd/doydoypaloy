@@ -1,0 +1,8 @@
+**
+!backend/
+!backend/**
+backend/.env
+backend/.venv
+backend/**/__pycache__
+backend/private_uploads
+backend/staticfiles

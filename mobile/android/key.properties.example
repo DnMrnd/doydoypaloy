@@ -1,0 +1,4 @@
+storeFile=../university-records.jks
+storePassword=replace-with-keystore-password
+keyAlias=university-records
+keyPassword=replace-with-key-password

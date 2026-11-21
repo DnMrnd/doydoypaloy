@@ -1,0 +1,673 @@
+{
+ "info": {
+  "name": "University Records",
+  "description": "Use an active Postman environment for tokens and credentials. Choose a real local file and fill in the document and requirement IDs before submitting the multipart example.",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://127.0.0.1:8000"
+  },
+  {
+   "key": "studentUsername",
+   "value": "demo_student"
+  },
+  {
+   "key": "staffUsername",
+   "value": "demo_records"
+  },
+  {
+   "key": "documentId",
+   "value": ""
+  },
+  {
+   "key": "requirementId",
+   "value": ""
+  },
+  {
+   "key": "requestId",
+   "value": ""
+  },
+  {
+   "key": "attachmentId",
+   "value": ""
+  },
+  {
+   "key": "notificationId",
+   "value": ""
+  },
+  {
+   "key": "assigneeId",
+   "value": ""
+  },
+  {
+   "key": "methodId",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Authentication",
+   "item": [
+    {
+     "name": "student sign-in",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/login/",
+      "header": [],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"username\": \"{{studentUsername}}\",\n  \"password\": \"{{studentPassword}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "if (pm.response.code === 200) pm.environment.set(\"studentToken\", pm.response.json().token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "staff sign-in",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/login/",
+      "header": [],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"username\": \"{{staffUsername}}\",\n  \"password\": \"{{staffPassword}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "if (pm.response.code === 200) pm.environment.set(\"staffToken\", pm.response.json().token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Register a student",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/register/",
+      "header": [],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"username\": \"student_example\",\n  \"password\": \"{{newStudentPassword}}\",\n  \"student_id\": \"EX-001\",\n  \"first_name\": \"Maria\",\n  \"last_name\": \"Reyes\",\n  \"email\": \"maria@example.test\",\n  \"program\": \"BSIT\",\n  \"year_level\": 2,\n  \"department\": \"Computing\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Current account",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/auth/me/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Student profile",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/students/profile/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Update profile",
+     "request": {
+      "method": "PATCH",
+      "url": "{{baseUrl}}/api/students/profile/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"contact_number\": \"5550100\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Sign out",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/logout/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Student requests and notifications",
+   "item": [
+    {
+     "name": "Catalog",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/documents/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Requirements",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/documents/{{documentId}}/requirements/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Submit with attachment",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/requests/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "document",
+         "value": "{{documentId}}",
+         "type": "text"
+        },
+        {
+         "key": "copies",
+         "value": "1",
+         "type": "text"
+        },
+        {
+         "key": "purpose",
+         "value": "Enrollment verification",
+         "type": "text"
+        },
+        {
+         "key": "idempotency_key",
+         "value": "{{$guid}}",
+         "type": "text"
+        },
+        {
+         "key": "requirement_ids",
+         "value": "[{{requirementId}}]",
+         "type": "text"
+        },
+        {
+         "key": "files",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "if (pm.response.code === 201 || pm.response.code === 200) {",
+         "  const result = pm.response.json();",
+         "  pm.environment.set('requestId', result.id);",
+         "  if (result.attachments.length) pm.environment.set('attachmentId', result.attachments[0].id);",
+         "}"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "List requests",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/requests/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Request details",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/requests/{{requestId}}/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Update submitted request",
+     "request": {
+      "method": "PATCH",
+      "url": "{{baseUrl}}/api/requests/{{requestId}}/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"purpose\": \"Enrollment verification\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Timeline",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/requests/{{requestId}}/history/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Download attachment",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/attachments/{{attachmentId}}/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Notifications",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/notifications/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Unread count",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/notifications/unread-count/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Mark one read",
+     "request": {
+      "method": "PATCH",
+      "url": "{{baseUrl}}/api/notifications/{{notificationId}}/read/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Mark all read",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/notifications/read-all/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{studentToken}}"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Staff workflow and reports",
+   "item": [
+    {
+     "name": "Dashboard",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/dashboard/records/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Assigned requests",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/requests/?mine=1",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Start verification",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/requests/{{requestId}}/verify/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Assign",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/requests/{{requestId}}/assign/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"assignee\": \"{{assigneeId}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Accept",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/requests/{{requestId}}/process/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"complete\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Reject",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/requests/{{requestId}}/reject/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"remarks\": \"The ID image is unreadable.\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Internal note",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/requests/{{requestId}}/notes/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"text\": \"Counter verified.\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Mark ready",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/requests/{{requestId}}/ready-for-release/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"release_instructions\": \"Collect at window 3.\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Release methods",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/release-methods/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Confirm handover",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/requests/{{requestId}}/release/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"recipient\": \"Maria Reyes\",\n  \"method\": \"{{methodId}}\",\n  \"confirmed\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Releases",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/releases/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Summary",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/reports/requests/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Timing",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/reports/processing-time/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Document types",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/reports/document-types/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Staff workload",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/reports/staff-workload/",
+      "header": [
+       {
+        "key": "Authorization",
+        "value": "Token {{staffToken}}"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

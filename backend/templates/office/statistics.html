@@ -1,0 +1,28 @@
+<div class="office-metrics">
+  {% if user.records_admin %}<div class="panel metric"><span>Total students</span><strong>{{ students }}</strong></div>{% else %}<div class="panel metric"><span>Assigned to you</span><strong>{{ assigned }}</strong></div>{% endif %}
+  <div class="panel metric"><span>Total requests</span><strong>{{ statistics.total }}</strong></div>
+  <div class="panel metric"><span>Submitted</span><strong>{{ statistics.statuses.submitted }}</strong></div>
+  <div class="panel metric"><span>Under verification</span><strong>{{ statistics.statuses.under_verification }}</strong></div>
+  <div class="panel metric"><span>For processing</span><strong>{{ statistics.statuses.for_processing }}</strong></div>
+  <div class="panel metric"><span>Ready for release</span><strong>{{ statistics.statuses.ready_for_release }}</strong></div>
+  <div class="panel metric"><span>Released</span><strong>{{ statistics.statuses.released }}</strong></div>
+  <div class="panel metric"><span>Rejected</span><strong>{{ statistics.statuses.rejected }}</strong></div>
+  <div class="panel metric"><span>Average time to release</span><strong>{{ statistics.average_processing_hours }} h</strong></div>
+</div>
+<div class="office-columns">
+  <section class="panel"><h2>Requests by document type</h2>
+    <dl class="office-counts">
+    {% for row in statistics.document_types %}<dt>{{ row.document__name }}</dt><dd>{{ row.total }}</dd>{% empty %}<p class="text-secondary mb-0">No matching requests.</p>{% endfor %}
+    </dl>
+  </section>
+  <section class="panel"><h2>Personnel workload</h2>
+    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Personnel</th><th>Active</th><th>Released</th><th>Rejected</th></tr></thead>
+    <tbody>{% for row in statistics.workload %}<tr><td>{{ row.assignee__username|default:"Unassigned" }}</td><td>{{ row.active }}</td><td>{{ row.released }}</td><td>{{ row.rejected }}</td></tr>{% empty %}<tr><td colspan="4">No matching requests.</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+  <section class="panel"><h2>Monthly volume</h2>
+    <dl class="office-counts">{% for row in statistics.months %}<dt>{{ row.period|date:"M Y" }}</dt><dd>{{ row.total }}</dd>{% empty %}<p>No matching requests.</p>{% endfor %}</dl>
+  </section>
+  <section class="panel"><h2>Yearly volume</h2>
+    <dl class="office-counts">{% for row in statistics.years %}<dt>{{ row.period|date:"Y" }}</dt><dd>{{ row.total }}</dd>{% empty %}<p>No matching requests.</p>{% endfor %}</dl>
+  </section>
+</div>

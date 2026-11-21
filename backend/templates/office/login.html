@@ -1,0 +1,21 @@
+{% extends 'office/base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="office-login">
+  <div class="brand-icon mb-4" aria-hidden="true">UR</div>
+  <h1 class="h3">University Records</h1>
+  <p class="text-secondary">Sign in with your Records Office account.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label for="id_username" class="form-label">Username</label>
+    <input id="id_username" name="username" value="{{ form.username.value|default_if_none:'' }}" class="form-control mb-3" autocomplete="username" required autofocus>
+    {{ form.username.errors }}
+    <label for="id_password" class="form-label">Password</label>
+    <input type="password" id="id_password" name="password" class="form-control mb-3" autocomplete="current-password" required>
+    {{ form.password.errors }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary w-100">Sign in</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+<div class="table-responsive">
+<table class="table align-middle mb-0">
+  <thead><tr><th>Request</th><th>Document</th><th>Student</th><th>Status</th><th>Assigned to</th><th>Submitted</th></tr></thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <th scope="row"><a href="{% url 'office-request' item.pk %}">{{ item.request_number }}</a></th>
+      <td>{{ item.document }}</td>
+      <td>{{ item.student.user.get_full_name|default:item.student.user.username }}</td>
+      <td><span class="office-status {{ item.status }}">{{ item.get_status_display }}</span></td>
+      <td>{{ item.assignee.username|default:"Unassigned" }}</td>
+      <td>{{ item.submitted_at|date:"M j, Y" }}</td>
+    </tr>
+    {% empty %}<tr><td colspan="6" class="text-secondary py-4">No requests match this view.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>

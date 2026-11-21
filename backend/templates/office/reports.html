@@ -1,0 +1,11 @@
+{% extends 'office/base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+  <h1>Reports and analytics</h1>
+  <a class="btn btn-primary" href="?{{ filter_query.urlencode }}&amp;export=csv">Export CSV</a>
+</div>
+{% include 'office/filters.html' %}
+{% include 'office/statistics.html' %}
+<div class="panel">{% include 'office/table.html' with items=page %}{% include 'office/pagination.html' %}</div>
+{% endblock %}

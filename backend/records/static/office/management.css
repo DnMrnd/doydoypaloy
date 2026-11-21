@@ -1,0 +1,14 @@
+:root {
+  --primary: #27568b;
+  --secondary: #123365;
+  --accent: #e7f0ff;
+  --header-link-color: #fff;
+  --link-fg: #27568b;
+  --link-hover-color: #123365;
+  --breadcrumbs-bg: #27568b;
+  --button-bg: #27568b;
+  --default-button-bg: #123365;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --link-fg: #9dbce3; --link-hover-color: #dbe9ff; }
+}

@@ -1,0 +1,17 @@
+.local-postgres/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+backend/private_uploads/
+backend/staticfiles/
+mobile/.dart_tool/
+mobile/.flutter-plugins-dependencies
+mobile/build/
+mobile/android/local.properties
+mobile/android/key.properties
+*.jks
+*.apk
+.idea/
+.env.deploy
