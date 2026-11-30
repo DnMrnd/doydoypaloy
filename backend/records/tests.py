@@ -170,10 +170,14 @@ class RecordsTest(APITestCase):
         self.assertEqual(web.get("/").status_code, 302)
         login = web.get("/login/")
         self.assertContains(login, "University Records")
-        self.assertEqual(web.post("/login/", {
+        self.assertEqual(login["Referrer-Policy"], "same-origin")
+        self.assertNotContains(login, '<meta name="referrer" content="no-referrer">')
+        credentials = {
             "username": self.staff.username, "password": PASSWORD,
             "csrfmiddlewaretoken": web.cookies["csrftoken"].value,
-        }).status_code, 302)
+        }
+        self.assertEqual(web.post("/login/", credentials, HTTP_ORIGIN="null").status_code, 403)
+        self.assertEqual(web.post("/login/", credentials, HTTP_ORIGIN="http://testserver").status_code, 302)
         self.assertContains(web.get("/requests/"), created.data["request_number"])
         self.assertContains(web.get(f"/requests/{pk}/"), "proof.png")
 
