@@ -264,25 +264,27 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
             maxLength: 2000,
             maxLines: 2,
           ),
-          OutlinedButton.icon(
-            onPressed: _pending
-                ? null
-                : () async {
-                    final selected = await openScreen<List<Upload>>(
-                      context,
-                      AttachmentPickerScreen(
-                        widget.document.requirements,
-                        _uploads,
-                        pick: context.read<PickAttachment?>() ?? pickAttachment,
-                      ),
-                    );
-                    if (mounted && selected != null) {
-                      setState(() => _uploads = selected);
-                    }
-                  },
-            icon: const Icon(Icons.attach_file),
-            label: Text('Supporting attachments (${_uploads.length})'),
-          ),
+          if (!const bool.fromEnvironment('DISABLE_UPLOADS'))
+            OutlinedButton.icon(
+              onPressed: _pending
+                  ? null
+                  : () async {
+                      final selected = await openScreen<List<Upload>>(
+                        context,
+                        AttachmentPickerScreen(
+                          widget.document.requirements,
+                          _uploads,
+                          pick:
+                              context.read<PickAttachment?>() ?? pickAttachment,
+                        ),
+                      );
+                      if (mounted && selected != null) {
+                        setState(() => _uploads = selected);
+                      }
+                    },
+              icon: const Icon(Icons.attach_file),
+              label: Text('Supporting attachments (${_uploads.length})'),
+            ),
           for (final item in _uploads)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),

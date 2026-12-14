@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
@@ -21,7 +22,7 @@ class Command(BaseCommand):
                 "description": description,
                 "guidelines": "Wait for the release instructions before visiting the Records Office.",
             })
-            if created:
+            if created and settings.ATTACHMENT_UPLOADS_ENABLED:
                 DocumentRequirement.objects.create(
                     document=document, name="School ID",
                     instructions="Upload a readable copy of your school ID.",

@@ -12,6 +12,8 @@ MIME_TYPES = {".pdf": "application/pdf", ".jpg": "image/jpeg",
 
 
 def inspect_upload(file):
+    if not settings.ATTACHMENT_UPLOADS_ENABLED:
+        raise ValidationError({"files": "Attachment uploads are disabled on this deployment."})
     suffix = PurePosixPath(file.name).suffix.lower()
     mime = MIME_TYPES.get(suffix)
     supplied = file.content_type or "application/octet-stream"
